@@ -10,7 +10,7 @@
 >
 > Establish a @ManyToOne relationship from Order to Customer (Lazy fetch).
 >
-> Add all standard getters, setters, and constructors."
+> Add all standard getters, setters, and constructors.
 
 ### 2. Repository Layer
 
@@ -53,8 +53,13 @@
 ### 5. Controller Layer
 
 > Create REST Controllers in com.example.order_management_service.controller:
->
+> 
 > CustomerController: POST /customers, GET /customers, GET /customers/{id}.
 >
 > OrderController: POST /orders, GET /orders, GET /orders/{id}, PUT /orders/{id}/status, DELETE /orders/{id}. Use constructor injection for services. Apply @Valid on request bodies.
+
+
+## Manual Change
+
+> Validation & Enums: Added handling for 'IllegalArgumentException' to catch invalid Enum inputs (like "POTATO") and return a 400 Bad Request with a user-friendly message.
 

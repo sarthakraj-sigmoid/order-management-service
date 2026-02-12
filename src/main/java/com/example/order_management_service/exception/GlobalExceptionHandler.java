@@ -35,6 +35,14 @@ public class GlobalExceptionHandler {
         return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(body);
     }
 
+    @ExceptionHandler(IllegalArgumentException.class)
+    public ResponseEntity<Map<String, String>> handleIllegalArgument(IllegalArgumentException ex) {
+        Map<String, String> body = new HashMap<>();
+        body.put("message", "Invalid status value provided. Please use valid status (e.g., CREATED, SHIPPED, COMPLETED).");
+        body.put("error", "Bad Request");
+        return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(body);
+    }
+
     private Map<String, String> toErrorEntry(FieldError error) {
         Map<String, String> entry = new HashMap<>();
         entry.put("field", error.getField());
